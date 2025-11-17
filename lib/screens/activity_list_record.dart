@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class Note {
+class Activity {
   final int id;
   final String title;
   final DateTime date;
   final int priority; // 1 = high, 2 = normal, 3 = low
   final String description;
 
-  Note({
+  Activity({
     required this.id,
     required this.title,
     required this.date,
@@ -16,30 +16,31 @@ class Note {
   });
 }
 
-class NoteList extends StatefulWidget {
-  const NoteList({Key? key}) : super(key: key);
+class ActivityListRecordScreen extends StatefulWidget {
+  const ActivityListRecordScreen({Key? key}) : super(key: key);
 
   @override
-  State<NoteList> createState() => _NoteListState();
+  State<ActivityListRecordScreen> createState() =>
+      _ActivityListRecordScreenState();
 }
 
-class _NoteListState extends State<NoteList> {
-  final List<Note> _notes = [
-    Note(
+class _ActivityListRecordScreenState extends State<ActivityListRecordScreen> {
+  final List<Activity> _notes = [
+    Activity(
       id: 1,
       title: 'Tender la cama',
       date: DateTime.now().subtract(const Duration(days: 1)),
       priority: 2,
       description: 'Recordar usar las sábanas nuevas',
     ),
-    Note(
+    Activity(
       id: 2,
       title: 'Pasear al perro',
       date: DateTime.now().subtract(const Duration(hours: 3)),
       priority: 1,
       description: 'Llevar bolsa para recoger desechos',
     ),
-    Note(
+    Activity(
       id: 3,
       title: 'Regar las plantas',
       date: DateTime.now(),
@@ -69,7 +70,7 @@ class _NoteListState extends State<NoteList> {
     setState(() {
       _notes.insert(
         0,
-        Note(
+        Activity(
           id: _nextId++,
           title: title,
           description: description,
@@ -144,7 +145,7 @@ class _NoteListState extends State<NoteList> {
     );
   }
 
-  Future<void> _confirmDelete(Note note) async {
+  Future<void> _confirmDelete(Activity note) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(

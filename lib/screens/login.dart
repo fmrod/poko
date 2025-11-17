@@ -22,7 +22,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Login')),
+      appBar: AppBar(title: Text('Bienvenido a Poko')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Form(
@@ -39,11 +39,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your email';
+                    return 'Por favor, ingresar su correo electrónico';
                   }
                   // Basic email validation
                   if (!value.contains('@')) {
-                    return 'Please enter a valid email';
+                    return 'Por favor, ingresar un correo electrónico válido';
                   }
                   return null;
                 },
@@ -53,16 +53,16 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: _passwordController,
                 obscureText: true,
                 decoration: InputDecoration(
-                  labelText: 'Password',
+                  labelText: 'Contraseña',
                   border: OutlineInputBorder(),
                   prefixIcon: Icon(Icons.lock),
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your password';
+                    return 'Por favor, ingrese su contraseña';
                   }
                   if (value.length < 6) {
-                    return 'Password must be at least 6 characters long';
+                    return 'La contraseña debe tener al menos 8 caracteres de longitud';
                   }
                   return null;
                 },
@@ -70,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
               SizedBox(height: 24.0),
               ElevatedButton(
                 onPressed: _login,
-                child: Text('Login'),
+                child: Text('Ingresar'),
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 16.0),
                 ),
@@ -78,16 +78,16 @@ class _LoginScreenState extends State<LoginScreen> {
               TextButton(
                 onPressed: () {
                   // Handle forgot password
-                  print('Forgot password pressed');
+                  print('Contraseña olvidada presionada');
                 },
-                child: Text('Forgot Password?'),
+                child: Text('Se olvidó la contraseña?'),
               ),
               TextButton(
                 onPressed: () {
                   // Navigate to sign-up screen
                   print('Sign Up pressed');
                 },
-                child: Text('Don\'t have an account? Sign Up'),
+                child: Text('No tiene una cuenta? Registrarse aquí'),
               ),
             ],
           ),
