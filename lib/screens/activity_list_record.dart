@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'dart:io' show Platform, exit;
+import 'package:poko/screens/login.dart';
 
 class Activity {
   final int id;
@@ -166,10 +169,42 @@ class _ActivityListRecordScreenState extends State<ActivityListRecordScreen> {
     if (confirmed == true) _deleteNote(note.id);
   }
 
+  void _logout() {
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (context) => LoginScreen()),
+      (route) => false,
+    );
+  }
+
+  void _exitApp() {
+    if (Platform.isAndroid) {
+      SystemNavigator.pop();
+    } else {
+      exit(0);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Actividades Pendientes')),
+      appBar: AppBar(
+        title: const Text('Actividades Pendientes'),
+        actions: [
+          PopupMenuButton<String>(
+            onSelected: (value) {
+              if (value == 'logout') {
+                _logout();
+              } else if (value == 'exit') {
+                _exitApp();
+              }
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(value: 'logout', child: Text('Cerrar sesión')),
+              PopupMenuItem(value: 'exit', child: Text('Salir')),
+            ],
+          ),
+        ],
+      ),
       body: _notes.isEmpty
           ? const Center(
               child: Text('Aún no hay notas. Pulsa + para añadir una.'),
